@@ -1,0 +1,105 @@
+---
+title: "Connect Google BigQuery with a service account"
+sidebarTitle: "Google BigQuery"
+description: "Connect BigQuery to DataTeller: create a service account, grant the required IAM roles, add the JSON key and check that the connection works."
+keywords: ["BigQuery", "service account", "IAM roles", "JSON key", "Google Cloud"]
+---
+
+DataTeller connects to BigQuery with a JSON key for a Google Cloud service account. Use a dedicated service account so you can review or revoke its access at any time.
+
+## Before you begin
+
+You need:
+
+- The ID of the Google Cloud project that holds your data. Use the project ID, not its name or number.
+- Permission to create a service account and grant roles in that project, or an admin who can do it.
+- In an existing DataTeller project, permission to manage BigQuery settings.
+
+## Connect
+
+<Steps>
+  <Step title="Get the setup instructions">
+    In the project wizard, open the BigQuery step and select **Copy Instruction**. Send the instructions to your Google Cloud admin or run them with an AI agent. They set up the service account and its permissions.
+
+    The instructions include read and write access, dataset deletion, permissions and scheduled queries. DataTeller roles control what each person can do in the app. Review the grants before applying them.
+  </Step>
+  <Step title="Add the JSON key">
+    Drop the key file into the form, select **Choose file**, or paste the JSON.
+
+    <Warning>
+      Add the key only in DataTeller. Never paste it into a chat with an AI assistant.
+    </Warning>
+  </Step>
+  <Step title="Check the project and location">
+    DataTeller reads the project from the key. If your data is in another project, select **Change project**. If your datasets are in several locations, choose one under **Data location**.
+  </Step>
+  <Step title="Continue">
+    DataTeller checks the key and permissions before saving. If something is missing, the form shows which permission needs attention.
+  </Step>
+</Steps>
+
+To connect later or change the connection, open **Settings > Google BigQuery**.
+
+## Required permissions
+
+The connection screen shows the current list for your project. This is the least-privilege set:
+
+| Role | Granted on | Used for |
+| --- | --- | --- |
+| `roles/bigquery.dataEditor` | Project | Data and metadata, checks, descriptions and queries |
+| `roles/bigquery.jobUser` | Project | Running queries and jobs |
+| `dataTellerBqOps` (custom role) | Project | Scheduled queries, dataset access and job diagnostics |
+| `roles/iam.serviceAccountUser` | The service account itself | Creating scheduled queries and taking over existing ones |
+| `roles/iam.serviceAccountTokenCreator` | The service account, held by the BigQuery Data Transfer service agent | Running scheduled queries. Google usually grants it automatically |
+
+<Accordion title="Permissions in the custom role">
+  - `bigquery.transfers.get`
+  - `bigquery.transfers.update`
+  - `bigquery.datasets.update`
+  - `bigquery.datasets.delete`
+  - `bigquery.datasets.setIamPolicy`
+  - `bigquery.jobs.list`
+  - `bigquery.jobs.listAll`
+</Accordion>
+
+Optional roles:
+
+- `roles/bigquery.metadataViewer`: only if you grant `dataEditor` on single datasets instead of the whole project.
+- `roles/recommender.bigqueryPartitionClusterViewer`: for partitioning and clustering recommendations.
+
+You can replace the first three roles with `roles/bigquery.admin`. It's simpler, but gives broader access than DataTeller needs.
+
+## Key storage and replacement
+
+The key is stored encrypted and never shown again. When you add a new key, DataTeller tests it with a BigQuery request first. If the test fails, the old key stays in place.
+
+## Query costs
+
+Queries run in your Google Cloud project and can incur BigQuery charges, even when they only read data. By default, a query from the assistant is limited to 100 GiB billed. Ask the assistant to estimate a query first if you're unsure about its size.
+
+## Common problems
+
+<AccordionGroup>
+  <Accordion title="The key is rejected">
+    Use a key of type `service_account`. In Google Cloud, open **IAM > Service accounts > Keys > Add key > JSON** and upload the whole file.
+  </Accordion>
+  <Accordion title="Key creation is blocked">
+    Your organization's policy may prevent creating service account keys. Contact your Google Cloud organization administrator.
+  </Accordion>
+  <Accordion title="DataTeller can read but not write">
+    The service account is missing write permissions. Send the setup instructions to your admin again. Add the missing role instead of switching to a broader one.
+  </Accordion>
+  <Accordion title="No datasets appear">
+    Check the region. Run this query in BigQuery, replacing `region-eu` with your region, to list datasets and their locations:
+
+    ```sql
+    SELECT catalog_name AS project_id, schema_name AS dataset_id, location
+    FROM `region-eu`.INFORMATION_SCHEMA.SCHEMATA
+    ORDER BY dataset_id;
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+[Choose which tables the catalog covers](/guides/catalog#choose-what-to-document).

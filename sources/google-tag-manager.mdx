@@ -1,0 +1,63 @@
+---
+title: "Connect Google Tag Manager containers"
+sidebarTitle: "Google Tag Manager"
+description: "Connect selected Google Tag Manager containers to a DataTeller project, then audit tags, edit drafts and publish versions from your AI assistant."
+keywords: ["GTM", "Google Tag Manager", "tags", "containers", "publish version"]
+---
+
+The Google Tag Manager module lets your assistant review and set up tags in the containers you select. Nothing is published without your confirmation.
+
+## Connect containers
+
+<Steps>
+  <Step title="Add the module">
+    If Google Tag Manager isn't in the sidebar, a project admin can add it in **Settings > Add module**.
+  </Step>
+  <Step title="Sign in with Google">
+    Open **Google Tag Manager > Connection** and select **Connect Google**. Sign in with an account that has access to your containers.
+  </Step>
+  <Step title="Choose containers">
+    Select the containers for this project, then select **Save selected**. Other containers in your Google account stay unavailable to the project.
+  </Step>
+</Steps>
+
+## Allow edits
+
+Editing is off by default. When **Assistant writes to GTM** is on, Editors and Admins can let the assistant edit workspace drafts of the selected containers. Turning it off stops new writes immediately. The switch itself never publishes anything.
+
+## Work with tags
+
+Try prompts like these:
+
+```text wrap
+Audit our GTM container. List tags with no trigger and duplicate tags.
+```
+
+```text wrap
+Add a GA4 event for the checkout button in a new workspace. Show me the draft before creating a version.
+```
+
+Changes go through these stages:
+
+1. The assistant edits a **workspace draft**. Your site doesn't change.
+2. It creates a **version** after you confirm. Google then removes the old workspace.
+3. It **publishes** the version after you review the differences and confirm.
+4. Ask it to **check the live version**. Google accepting a publication isn't proof that it's live.
+
+To roll back, ask the assistant to publish the earlier version. The first published version has no earlier one to return to.
+
+<Warning>
+  When you resolve a workspace conflict, a deleted change may not be recoverable. Ask the assistant exactly what will be lost before you agree.
+</Warning>
+
+## See what changed
+
+**Google Tag Manager > Operations history** shows who changed what, when and the outcome. If the outcome is unknown, check the container before repeating the change.
+
+## Manage a whole account
+
+Managing user permissions, account settings or container deletion needs extra Google consent and a project admin who delegates the account. Selecting containers doesn't grant this access.
+
+## Disconnect
+
+Select **Disconnect from this project** on the **Connection** page. Your containers in Google stay as they are. You can also revoke access in your Google Account settings, which can affect every project that uses the same Google connection.

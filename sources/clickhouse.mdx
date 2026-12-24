@@ -1,0 +1,78 @@
+---
+title: "Connect ClickHouse Cloud or a self-hosted server"
+sidebarTitle: "ClickHouse"
+description: "Connect ClickHouse to DataTeller over HTTP or HTTPS: choose the connection mode, enter host and port, and grant the database user privileges."
+keywords: ["ClickHouse", "ClickHouse Cloud", "TLS", "port 8443", "GRANT", "privileges"]
+---
+
+DataTeller connects to ClickHouse with a database user over the HTTP or HTTPS interface. It works with ClickHouse Cloud and self-hosted servers.
+
+## Before you begin
+
+You need:
+
+- The host and the HTTP or HTTPS port. Don't use the native TCP port.
+- A database user for DataTeller and its password.
+- Network access from DataTeller to your server. If you restrict connections by IP address, ask DataTeller support which address to allow.
+
+## Connect
+
+<Steps>
+  <Step title="Create a database user">
+    In the project wizard, open the ClickHouse step and select **Copy Instruction**. Send the setup steps to your database admin. They include permission to read, write and delete tables in the databases you approve.
+  </Step>
+  <Step title="Choose the connection mode">
+    | Mode | TLS | Default port |
+    | --- | --- | --- |
+    | ClickHouse Cloud | Required | 8443 |
+    | Self-hosted | Optional | 8123 |
+
+    For ClickHouse Cloud, open **Connect** in the ClickHouse console and copy the HTTPS host and port.
+  </Step>
+  <Step title="Enter the details">
+    Enter the host without a protocol or port, then the port, username and password.
+
+    <Warning>
+      Without TLS, your credentials and data travel unencrypted. Use HTTPS for any server reached over the internet.
+    </Warning>
+  </Step>
+  <Step title="Continue">
+    DataTeller checks the connection and permissions, then shows anything that needs attention.
+  </Step>
+</Steps>
+
+To connect later or change the connection, open **Settings > ClickHouse**. There you can also limit the connection to one database. If you leave the scope empty, DataTeller sees every database visible to the user.
+
+## Required privileges
+
+The connection screen shows the current list. In ClickHouse, grant privileges to the connected user with `GRANT`.
+
+| Privilege | Used for |
+| --- | --- |
+| `SELECT` | Reading data for queries and checks |
+| `SHOW` | Listing databases and tables |
+| `SELECT ON system.*` | Reading system tables, required for freshness checks |
+| `ALTER COMMENT COLUMN` | Saving column descriptions |
+
+To let the assistant write data, also grant `INSERT`, `ALTER`, `CREATE`, `DROP`, `TRUNCATE` and `OPTIMIZE` as needed. Without them, writes fail with a permission error. Reading and monitoring still work.
+
+## Common problems
+
+<AccordionGroup>
+  <Accordion title="The server can't be reached">
+    Check the host, port and TLS setting. Then check that your firewall or IP access list allows DataTeller.
+  </Accordion>
+  <Accordion title="Sign-in fails">
+    Check the username and password. Test them with another ClickHouse client if you can.
+  </Accordion>
+  <Accordion title="ACCESS_DENIED">
+    The database user is missing a privilege. The database owner must grant it in ClickHouse. It can't be fixed in DataTeller.
+  </Accordion>
+  <Accordion title="Sign-in works, but writes don't">
+    The user can't write to the approved databases. Send the setup instructions to your admin, or continue if you only need to read data.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+[Choose which tables the catalog covers](/guides/catalog#choose-what-to-document).

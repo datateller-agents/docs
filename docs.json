@@ -2,11 +2,11 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "DataTeller",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1C1815",
+    "light": "#F5F1EC",
+    "dark": "#1C1815"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -15,12 +15,18 @@
         "group": "Get started",
         "pages": [
           "index",
-          "quickstart"
+          "quickstart",
+          "concepts"
         ]
       },
       {
         "group": "Connect your data",
-        "pages": []
+        "pages": [
+          "sources/bigquery",
+          "sources/clickhouse",
+          "sources/redshift",
+          "sources/google-tag-manager"
+        ]
       },
       {
         "group": "AI assistants",
@@ -36,21 +42,17 @@
       }
     ]
   },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "https://datateller.ai",
+        "label": "Website"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open DataTeller",
+      "href": "https://app.datateller.ai"
     }
   },
   "contextual": {
@@ -65,11 +67,5 @@
       "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
-  }
+  "description": "User documentation for DataTeller: connect your data warehouse, build a catalog and ask questions from Claude, ChatGPT or Codex."
 }

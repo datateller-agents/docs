@@ -1,0 +1,64 @@
+---
+title: "Key concepts in DataTeller"
+sidebarTitle: "Key concepts"
+description: "Understand DataTeller projects, modules, sources, the catalog, checks, roles and assistant connections, and how each of them fits together."
+keywords: ["project", "module", "source", "catalog", "metric", "incident", "concepts"]
+---
+
+DataTeller is organized around projects. Each project holds its own data connections, catalog, checks and members. This page explains the terms you'll see in the interface and in answers from your assistant.
+
+## Project
+
+A project is a workspace around one catalog. It has a language, a time zone, members and connected sources. Access to one project never gives access to another.
+
+A DataTeller project isn't the same as a Google Cloud project or a database. When you talk to your assistant, use the DataTeller project name.
+
+## Modules
+
+Modules are the parts of a project you see in the sidebar.
+
+| Module | What it does |
+| --- | --- |
+| Catalog | Stores descriptions, metrics, data models, glossary terms and reports. Always on. |
+| Google BigQuery | Queries, monitoring and descriptions for BigQuery. |
+| ClickHouse | Queries, monitoring and descriptions for ClickHouse. |
+| AWS | Queries, monitoring and descriptions for Amazon Redshift. |
+| Google Tag Manager | Lets the assistant review and edit selected containers. |
+
+A project admin can [add or disconnect modules](/admin/settings#add-or-disconnect-a-module).
+
+## Four kinds of information
+
+It helps to know which layer you're asking about, because each is changed in a different way.
+
+| Layer | Lives in | Example |
+| --- | --- | --- |
+| Source data | Your warehouse | Rows in `sales.orders` |
+| Knowledge | Catalog | "Revenue excludes refunds" |
+| Monitoring | DataTeller | "Alert if the table is older than 24 hours" |
+| Memory | The database module | "This alert is expected on weekends" |
+
+Changing a catalog description doesn't change your warehouse. Changing a check doesn't fix the data it watches.
+
+## Catalog terms
+
+- **Artifact:** a table, view or report listed in the catalog.
+- **Metric:** a saved SQL calculation the assistant computes the same way every time.
+- **Data model:** a group of tables with their relationships.
+- **Glossary term:** a business word and its meaning. Terms expand search.
+- **AI questions:** example questions that help the assistant find the right table or metric.
+- **Run:** one pass that reads your sources and updates the catalog.
+
+## Monitoring terms
+
+- **Check:** a rule about a table, such as freshness or row count.
+- **Incident:** a problem opened when a check fails. It closes by itself when the check passes.
+- **Quality Score:** a score from 0 to 100 based on the latest check results.
+
+## Assistant connection
+
+An assistant connection links one person and one client, such as Claude, to DataTeller. You choose which projects it can use. The assistant works with your permissions and never gets more access than you have.
+
+## Roles
+
+The standard roles are Admin, Editor, Viewer and Report Author. See [Members, roles and access](/admin/access).

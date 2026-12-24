@@ -1,0 +1,87 @@
+---
+title: "Connect Amazon Redshift with an IAM access key"
+sidebarTitle: "Amazon Redshift"
+description: "Connect Redshift Serverless or a provisioned cluster to DataTeller: create an IAM user, attach the policy, grant SQL access and check the setup."
+keywords: ["Redshift", "AWS", "IAM", "access key", "serverless", "provisioned cluster"]
+---
+
+DataTeller connects to Amazon Redshift through the Redshift Data API, using the access key of a dedicated IAM user in your AWS account. Nothing is deployed to your account. In the interface, this module is called **AWS**.
+
+## Before you begin
+
+You need:
+
+- A Redshift Serverless workgroup or a provisioned cluster.
+- The 12-digit ID of the AWS account that hosts it, its region and the database name.
+- Permission to create an IAM user, attach a policy and grant SQL privileges, or an admin who can.
+
+AWS GovCloud and China regions aren't supported.
+
+## Connect
+
+<Steps>
+  <Step title="Prepare access in AWS">
+    In the project wizard, open the AWS step and copy the setup instructions for your admin. They need to:
+
+    1. Create an IAM user without console access.
+    2. Attach the generated policy to it.
+    3. Create an access key.
+    4. Grant SQL privileges in Redshift.
+
+    <Warning>
+      Share the access key securely. Never send it to an AI agent or paste it into a chat.
+    </Warning>
+  </Step>
+  <Step title="Add the connection details">
+    Choose both files together: the Redshift settings (`.json`) and the AWS access key (`.csv`). Or enter the details manually:
+
+    - **Redshift type:** Serverless or provisioned cluster
+    - **Workgroup name** or cluster identifier
+    - **Region**, **AWS account ID** and **Database**
+    - **Database user**, for provisioned clusters only
+    - **Access key ID** and **Secret access key**
+  </Step>
+  <Step title="Continue">
+    DataTeller matches the key to your AWS account and checks Redshift access.
+  </Step>
+</Steps>
+
+To connect later, change the connection or run **Check connection**, open **Settings > AWS**. The **What to grant in AWS** block there generates the exact policy for your connection.
+
+## Required permissions
+
+The generated IAM policy covers:
+
+- Finding databases, schemas and tables through the Data API.
+- Running and cancelling statements, and reading their status and results.
+- Temporary database credentials: `redshift:GetClusterCredentials` for a provisioned cluster or `redshift-serverless:GetCredentials` for Serverless.
+
+In Redshift, grant `USAGE` on the schemas and `SELECT` on their tables. Set default privileges too, so new tables are covered.
+
+<Note>
+  The IAM policy alone doesn't make access read-only. Use SQL grants to limit what the database user can do.
+</Note>
+
+File import and export (S3) and scheduled queries (EventBridge Scheduler) are optional. Their permissions are added to the policy only if you turn them on. DataTeller never asks for `AdministratorAccess` or wildcard actions.
+
+## Key storage and replacement
+
+The secret key is stored encrypted and not shown after saving. To replace it, enter a new key ID and secret.
+
+## Common problems
+
+<AccordionGroup>
+  <Accordion title="The key belongs to a different AWS account">
+    The account ID doesn't match the key. Correct the ID or use the matching key.
+  </Accordion>
+  <Accordion title="AWS can't be reached">
+    Check the region and the workgroup or cluster name.
+  </Accordion>
+  <Accordion title="Some permissions are missing">
+    You can save the connection and finish later. Send the setup instructions to your admin, then run **Check connection** in **Settings > AWS**.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+[Choose which tables the catalog covers](/guides/catalog#choose-what-to-document).

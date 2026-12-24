@@ -1,47 +1,82 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Quickstart: from sign-in to your first answer"
+sidebarTitle: "Quickstart"
+description: "Sign in to DataTeller, create a project, connect a database, choose tables, connect your AI assistant and ask your first question about your data."
+keywords:
+  - "getting started"
+  - "sign in"
+  - "create project"
+  - "first question"
+  - "setup"
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This guide takes you from a new DataTeller account to an answer in your AI assistant. If a colleague already set up the project and invited you, sign in and go straight to [step 4](#connect-your-assistant).
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+## Before you begin
 
-## Prerequisites
+You need:
 
-Before you begin, you must have:
+- A Google account or work email to sign in with.
+- Access to a BigQuery, ClickHouse or Redshift database, or an admin who can create credentials for you.
+- A Claude, ChatGPT or Codex account.
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+<Steps titleSize="h2">
+  <Step title="Sign in" id="sign-in">
+    Open [app.datateller.ai](https://app.datateller.ai) and choose one of the offered sign-in methods, such as Google or an email link.
 
-## Get started
+    If you use an email link, opening it isn't enough. Select the sign-in button on the page that opens.
 
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash inline
-    npm install your-package
-    ```
+    - **You were invited to a project:** sign in with the invited email address. You don't need separate approval.
+    - **You signed up yourself:** your request waits for approval. After approval, sign in again. If you use email sign-in, request a new link.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Create a project" id="create-a-project">
+    Select **Create project** and follow the wizard:
 
-    ```bash inline
-    your-cli init
-    ```
+    1. **Project:** enter a name (up to 60 characters), the project language and the time zone. The language applies to generated descriptions and search answers. The interface stays in English.
+    2. **Data:** turn on one or more of BigQuery, ClickHouse and AWS. To do this later, select **Skip, connect later**.
+    3. **Connection:** enter the connection details for each source. DataTeller checks them when you continue. See the setup guide for [BigQuery](/sources/bigquery), [ClickHouse](/sources/clickhouse) or [Redshift](/sources/redshift).
+    4. **Review:** check the details and select **Create project**.
+
+    You can create a project if you are an admin of any existing project. A newly approved account can also create its first project. Otherwise, ask a project admin to add you.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Choose your tables" id="choose-your-tables">
+    After creation, **Project setup** opens and shows what is left to do.
 
-    ```bash inline
-    your-cli start
+    1. Check that an AI provider is connected. It's used to draft table descriptions.
+    2. In **Tables & views**, select **Choose data** and pick the tables your team uses for reports and metrics.
+    3. Save your selection. The first sync starts automatically and daily updates are scheduled.
+
+    You can leave the page while the sync runs. When it finishes, the page shows **Your catalog is ready**.
+
+    <Tip>
+      Start small. Choose tables you trust, such as `sales.orders`, and leave out raw event tables unless you need them. You can add more later.
+    </Tip>
+  </Step>
+  <Step title="Connect your assistant" id="connect-your-assistant">
+    Open **Settings > Assistant** and choose where you work: Claude, ChatGPT or Codex. Follow the steps shown, sign in to DataTeller and choose which projects the assistant can use.
+
+    For full instructions, see [Connect your AI assistant](/assistants/connect).
+  </Step>
+  <Step title="Ask your first question" id="ask-your-first-question">
+    Start a **new chat** in your assistant and check the connection:
+
+    ```text wrap
+    Show my DataTeller projects.
     ```
+
+    The assistant should list the projects you selected. Then ask about your data:
+
+    ```text wrap
+    In the DataTeller project "retail-analytics", which tables contain orders? Show how many orders we had each week for the last 8 weeks.
+    ```
+
+    Replace the project name with your own.
   </Step>
 </Steps>
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Next steps
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
+- [Write better questions](/assistants/ask) and check the answers you get.
+- [Add descriptions](/guides/catalog) so the assistant understands your tables.
+- [Save your key metrics](/guides/metrics) so everyone gets the same number.
+- [Invite your team](/admin/access) and choose their roles.
