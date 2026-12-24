@@ -1,0 +1,54 @@
+---
+title: "Save metrics so everyone gets the same number"
+sidebarTitle: "Metrics"
+description: "Create a reusable SQL metric in the DataTeller interface or from chat, check its result and cost, and help your assistant find it when asked."
+keywords: ["metric", "SQL", "KPI", "revenue", "saved calculation"]
+---
+
+A metric is a saved calculation, such as revenue or average order value. When someone asks for that number, the assistant can use the saved SQL instead of writing its own.
+
+Creating and editing metrics requires the Editor or Admin role. Report Authors and Viewers can't change them.
+
+## Create a metric from chat
+
+<Steps>
+  <Step title="Get the calculation right">
+    Ask your question and refine the answer. Check the SQL, period and filters.
+  </Step>
+  <Step title="Save it">
+    Tell the assistant:
+
+    ```text wrap
+    Save this as a metric called "Net revenue". First check whether a similar metric already exists.
+    ```
+  </Step>
+  <Step title="Review it">
+    Open **Catalog > Metrics** and check the name, description and SQL.
+  </Step>
+</Steps>
+
+## Create a metric in DataTeller
+
+1. Open **Catalog > Metrics** and create a metric.
+2. Choose the table it's calculated over.
+3. Enter a name, description and SQL query. Use the SQL dialect of that database.
+4. Select **Estimate cost** to check the query without running it, or **Run** to see the result.
+5. Save the metric.
+
+Metrics can also be [attached to a data model](/guides/catalog#group-tables-into-data-models).
+
+## Help the assistant find it
+
+The assistant compares each request with the metric's name, description and example questions. To improve matching:
+
+- Use the name your team says out loud.
+- Describe what's included, what's excluded and how time is counted.
+- Add questions people would ask, or generate them with AI and review them.
+
+## Know which result you're looking at
+
+A metric stores the result of its last run. Check the run time before you rely on it, or run the metric again. Changing the SQL clears the previous result.
+
+<Note>
+  Each run executes a query in your warehouse and can cost money.
+</Note>

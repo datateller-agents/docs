@@ -30,15 +30,29 @@
       },
       {
         "group": "AI assistants",
-        "pages": []
+        "pages": [
+          "assistants/connect",
+          "assistants/ask",
+          "assistants/manage"
+        ]
       },
       {
         "group": "Guides",
-        "pages": []
+        "pages": [
+          "guides/catalog",
+          "guides/metrics",
+          "guides/reports",
+          "guides/monitoring",
+          "guides/queries-and-files"
+        ]
       },
       {
         "group": "Project management",
-        "pages": []
+        "pages": [
+          "admin/access",
+          "admin/settings",
+          "troubleshooting"
+        ]
       }
     ]
   },

@@ -1,0 +1,118 @@
+---
+title: "Ask questions and make changes from your assistant"
+sidebarTitle: "Ask and act"
+description: "Write prompts that get reliable answers from DataTeller, check results before you share them, and review changes safely before you confirm."
+keywords: ["prompts", "examples", "questions", "confirm", "best practices"]
+---
+
+Once DataTeller is connected, you work in plain language. The assistant picks the tools. This page shows how to phrase requests, check answers and approve changes.
+
+## Write a clear request
+
+Include these details when they matter:
+
+- **Project:** required if your connection covers several projects.
+- **Metric or table:** use the name your team uses.
+- **Period and time zone:** "last full month" is clearer than "recently".
+- **Filters:** for example, exclude refunds or test accounts.
+- **Format:** a number, a table, a chart or a file.
+
+Compare:
+
+| Vague | Clear |
+| --- | --- |
+| How are sales? | In project "retail-analytics", show net revenue by week for the last 8 full weeks. Exclude refunds. |
+| Fix the orders table | In project "retail-analytics", why did the freshness check on `sales.orders` fail today? |
+
+## Example prompts
+
+<AccordionGroup>
+  <Accordion title="Explore data">
+    ```text wrap
+    Which tables describe subscriptions, and how are they related?
+    ```
+
+    ```text wrap
+    Explain what each column in sales.orders means and show five sample rows.
+    ```
+  </Accordion>
+  <Accordion title="Analyze">
+    ```text wrap
+    Use our saved revenue metric to compare this month with last month. Show the SQL.
+    ```
+
+    ```text wrap
+    Which channels drove the change in new customers last week?
+    ```
+  </Accordion>
+  <Accordion title="Build and save">
+    ```text wrap
+    Save this calculation as a metric called "Net revenue".
+    ```
+
+    ```text wrap
+    Build a weekly revenue report by channel.
+    ```
+  </Accordion>
+  <Accordion title="Monitor">
+    ```text wrap
+    Show open data incidents and explain the most serious one.
+    ```
+
+    ```text wrap
+    What drove our BigQuery cost over the last 30 days?
+    ```
+  </Accordion>
+  <Accordion title="Manage access">
+    ```text wrap
+    Why can't Dana see the finance report?
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Check the answer
+
+AI assistants can make mistakes. Before you use a number in a decision:
+
+1. Ask which table or metric it came from.
+2. Ask to see the SQL and the filters.
+3. Check whether the result was cut off. Queries return a limited number of rows.
+4. For a number you use often, [save a metric](/guides/metrics).
+
+<Note>
+  An empty result can mean you don't have access to some rows or tables. It doesn't prove the data doesn't exist.
+</Note>
+
+## Approve changes
+
+The assistant can also change things if your role and the source connection allow it. Many changes work in two steps:
+
+1. The assistant prepares a **plan** that shows what will change.
+2. After you agree, it **confirms** and applies the change.
+
+Before you agree, check the project, the object name and the impact. A plan isn't a completed change, so ask the assistant to verify the result afterwards.
+
+<Warning>
+  Not every write shows a plan first. Some additive changes, such as loading rows into a table, can run immediately. If you only want an analysis, say "don't change anything".
+</Warning>
+
+## Keep costs under control
+
+Queries run in your warehouse and can cost money. For large tables, ask for an estimate before running:
+
+```text wrap
+Estimate how much data this query will scan before you run it.
+```
+
+## Protect sensitive data
+
+- Never paste passwords, service account keys or access keys into a chat. Enter them in DataTeller settings.
+- Query results are sent to your assistant. Your agreement with its provider applies.
+
+## Ask about DataTeller itself
+
+The connection includes built-in help. You can ask, for example:
+
+```text wrap
+Check DataTeller Help: how do I schedule a report refresh?
+```

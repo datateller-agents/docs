@@ -1,0 +1,82 @@
+---
+title: "Build a catalog your assistant can understand"
+sidebarTitle: "Catalog"
+description: "Choose which tables DataTeller documents, run a sync, generate and review AI descriptions, and add glossary terms, data models and AI questions."
+keywords: ["catalog", "descriptions", "glossary", "data model", "sync", "sources", "lineage"]
+---
+
+The catalog tells your assistant what your data means. The clearer your descriptions, metrics and terms, the more reliable the answers. Your database stays unchanged when the catalog is built.
+
+## Choose what to document
+
+On a new project, use **Project setup > Tables & views > Choose data**. Later, open **Catalog** and go to the sources page.
+
+You can choose:
+
+- **Individual tables and views:** new tables aren't added automatically.
+- **Whole datasets, databases or schemas:** future tables are included too.
+
+A catalog source uses a connection you already set up, so you don't enter credentials again. If no connection fits, [connect the database first](/sources/bigquery).
+
+## Sync the catalog
+
+A run reads table and column names and types, finds relationships and can generate descriptions and questions.
+
+- The first sync starts when you save your selection.
+- Daily updates are scheduled automatically. Change the time with **Edit schedule** in **Project setup**, or in the Catalog settings.
+- To follow progress or start a run, open **Catalog > Runs**.
+
+<Note>
+  Runs that generate text use AI and can add to your AI costs. Review the estimate before you confirm a large run.
+</Note>
+
+## Describe tables and columns
+
+<Steps>
+  <Step title="Open AI description">
+    Open **AI description** in your database module, such as Google BigQuery.
+  </Step>
+  <Step title="Choose tables and generate">
+    Select tables without a description and start generation.
+  </Step>
+  <Step title="Review the drafts">
+    Check each table and column description against what you know. Edit anything that's wrong or vague.
+  </Step>
+  <Step title="Apply">
+    Applying writes descriptions to your warehouse: table and column descriptions in BigQuery, or comments in ClickHouse and Redshift. It doesn't change any rows.
+  </Step>
+</Steps>
+
+You can also edit a description in the catalog itself. Open **Catalog > Artifacts** and choose a table. This is separate from the description stored in your warehouse.
+
+A good description says what one row represents, which filters to use and what to avoid. For example:
+
+```text wrap
+One row per order. Includes cancelled orders, so filter by status = 'completed' for revenue. Amounts are in USD and include tax.
+```
+
+## Add glossary terms
+
+Open **Catalog > Glossary** and add words your team uses, such as "active customer" or "GMV". Terms expand search, so a question that uses your wording finds the right tables.
+
+## Group tables into data models
+
+A data model records how tables join, so the assistant doesn't have to guess.
+
+1. Open **Catalog > Models** and create a model with a name and its tables.
+2. On the **Canvas** tab, drag from one column to another to add a relationship.
+3. Set the relationship type, such as one-to-many.
+
+Keep all tables of a model on the same database engine.
+
+## Review AI questions
+
+**Catalog > AI questions** lists example questions linked to tables and metrics. They help the assistant find the right object. Confirm the good ones and reject those that don't fit.
+
+## Follow dependencies
+
+**Catalog > Lineage** shows how tables depend on each other. Use it before you change or delete a table.
+
+## Track code changes
+
+You can add GitHub repositories as a source. **Catalog > DevLog** then shows what changed, who changed it and when, with AI summaries. DataTeller reads commit and pull request metadata only, never code or diffs.

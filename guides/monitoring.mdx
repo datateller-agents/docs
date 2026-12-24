@@ -1,0 +1,85 @@
+---
+title: "Monitor data quality and resolve incidents"
+sidebarTitle: "Data monitoring"
+description: "Turn on built-in and custom checks for your tables, set the check schedule, investigate incidents and understand how Quality Score is computed."
+keywords: ["data quality", "checks", "freshness", "incidents", "Quality Score", "alerts"]
+---
+
+DataTeller checks your tables on a schedule and opens an incident when something looks wrong. Monitoring works the same way for BigQuery, ClickHouse and Redshift. It never changes your data.
+
+## Turn on monitoring
+
+Open your database module, find the table in the list of datasets, databases or schemas, and turn on monitoring. Adding a table to the catalog doesn't turn on monitoring for it.
+
+## Built-in checks
+
+| Check | Finds |
+| --- | --- |
+| Freshness | Data that hasn't been updated in time |
+| Row count | Unusual changes in the number of rows |
+| Schema change | Added, removed or changed columns |
+| Duplicates | Repeated values in key columns |
+| Null values | Too many empty values in a column |
+| Value range | Unusual numeric values |
+| Categorical drift | Changes in how categories are distributed |
+| Referential integrity | Values with no match in a related table |
+
+Freshness and row count checks aren't available for views. On Redshift, choose a freshness column, or the check can't produce a result.
+
+To get suggestions, ask your assistant:
+
+```text wrap
+Which checks should we turn on for sales.orders? Show the plan before changing anything.
+```
+
+## Custom checks
+
+Use a custom check for rules specific to your business, such as "every paid order has a payment". Open **Custom checks** (called **Checks** in the AWS module) and create a SQL check, or ask AI to suggest one. Preview it before saving.
+
+## Set the schedule
+
+In **Settings**, open your database module and find **Check schedule**. Choose:
+
+- **One-time check:** once a day at a set time.
+- **Hourly checks:** every hour within working hours.
+
+Select the weekdays too. Times use the project time zone. Checks run queries, so more frequent runs can cost more.
+
+## Resolve an incident
+
+<Steps>
+  <Step title="Open Incidents">
+    Choose an incident in your database module to see what happened, the affected table, severity and AI analysis.
+  </Step>
+  <Step title="Assign it">
+    An Editor or Admin can pick it up and choose who should fix it.
+  </Step>
+  <Step title="Find the cause">
+    Review the check SQL and history, or ask your assistant to investigate:
+
+    ```text wrap
+    Investigate the open incident on sales.orders. When did it start, and what writes to this table?
+    ```
+  </Step>
+  <Step title="Fix the source">
+    Fix the data or pipeline. The incident closes by itself when the check passes.
+  </Step>
+</Steps>
+
+If the alert is expected, tell the assistant to dismiss it and explain why. This works for built-in checks only. Later runs **skip that check** for the table, so only do this when you're sure. BigQuery also closes the matching incident. In ClickHouse and Redshift, the existing incident stays open.
+
+<Note>
+  Database modules don't send incidents to email or chat by themselves. Check the **Incidents** page or ask your assistant.
+</Note>
+
+## Quality Score
+
+The score shows the share of checks that pass. A warning counts as half by default:
+
+```text
+Score = 100 × (OK + 0.5 × WARNING) / (OK + WARNING + CRITICAL)
+```
+
+For example, 8 passed checks, 1 warning and 1 critical result give a score of 85.
+
+By default, green starts at 90, yellow at 70 and orange at 50. You can change these thresholds in the module settings. The score reflects the latest results, not a trend. A table with no results has no score.

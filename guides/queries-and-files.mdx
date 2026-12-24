@@ -1,0 +1,91 @@
+---
+title: "Query, import, export and schedule your data"
+sidebarTitle: "Queries and files"
+description: "Run SQL through your assistant, download query results, import CSV, Excel or Google Sheets data, and schedule recurring queries in your warehouse."
+keywords: ["SQL", "export", "CSV", "Excel", "Google Sheets", "upload", "scheduled query", "cost"]
+---
+
+Your assistant can run queries, move files and schedule recurring work in your warehouse. What's available depends on the database, your role and the permissions of the source connection.
+
+## What each database supports
+
+| Task | BigQuery | ClickHouse | Redshift |
+| --- | --- | --- | --- |
+| Run read-only SQL | Yes | Yes | Yes |
+| Download query results | Yes | Yes | Yes |
+| Import CSV or Excel files | Yes | No | Yes, with S3 configured |
+| Import a Google Sheet by link | Yes | No | No |
+| Schedule queries | Yes | No | Yes, with EventBridge Scheduler configured |
+
+## Run a query
+
+Describe what you need or give the assistant your own SQL. By default:
+
+- BigQuery returns large results in pages, and a query can bill up to 100 GiB.
+- ClickHouse limits how many rows come back at once.
+- Redshift returns up to the project's row limit, 1,000 rows in total unless changed.
+
+For totals and rankings, ask the assistant to calculate them in SQL instead of reading every row.
+
+## Download results
+
+```text wrap
+Export this result as a CSV file and give me the download link.
+```
+
+Links expire, so download the file soon. BigQuery links last 6 hours by default. Ask whether the export is complete, because row and size limits can apply.
+
+## Import a file
+
+<Steps>
+  <Step title="Ask for an upload link">
+    ```text wrap
+    I want to import an Excel file into BigQuery. Give me an upload link.
+    ```
+  </Step>
+  <Step title="Upload the file">
+    Open the link and upload your file. Keep the link private, because it works without signing in.
+  </Step>
+  <Step title="Confirm the destination">
+    Tell the assistant which sheets to import, the target table for each one, and whether to add rows or replace the table.
+
+    <Warning>
+      Name the sheets explicitly. Otherwise, all sheets can be imported, and rows are added by default.
+    </Warning>
+  </Step>
+  <Step title="Check the result">
+    Ask the assistant to confirm that the import finished and show the row count.
+  </Step>
+</Steps>
+
+Redshift imports need an existing target table.
+
+### Import a Google Sheet
+
+For BigQuery, you don't need to download the sheet. Ask the assistant for the project's service account email, share the sheet with it as a **Viewer**, and send the link.
+
+## Schedule a query
+
+Test the query first, then ask:
+
+```text wrap
+Run this query every day at 09:00 and add the results to reporting.daily_sales. Show the plan first.
+```
+
+Before you confirm, check:
+
+- **The time zone.** Simple Redshift schedules, such as "every day 09:00", use UTC.
+- **Whether it adds or replaces rows.** BigQuery adds rows by default.
+- **When it first runs.** A BigQuery schedule can run right after you create it.
+
+Redshift schedules also need an IAM execution role. Ask your AWS admin for its ARN.
+
+## Understand BigQuery costs
+
+Ask for spending by day, user or label for up to 90 days:
+
+```text wrap
+What were our most expensive days in BigQuery over the last 30 days, and who ran the queries?
+```
+
+Costs are estimates based on query jobs. They don't include storage or replace your Google Cloud invoice.

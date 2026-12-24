@@ -1,0 +1,70 @@
+---
+title: "Manage members, roles and data access"
+sidebarTitle: "Members and access"
+description: "Invite people to a DataTeller project, choose the right role, limit access to objects or rows with groups, and check what a person can see."
+keywords: ["invite", "roles", "admin", "editor", "viewer", "groups", "permissions", "row access"]
+---
+
+Project admins manage access in **Settings > Access**. A role decides what a person can do. Groups and object access decide which data they can see. The same rules apply in the interface and through an AI assistant.
+
+## Roles
+
+| Role | What it allows |
+| --- | --- |
+| Admin | Everything in the project, including inviting and removing people |
+| Editor | Edit metrics, models, reports and terms, and manage module settings and connections. Can't manage access |
+| Viewer | View data and reports, run queries and export |
+| Report Author | Everything a Viewer can do, plus create and edit their own reports |
+| Report Author (assigned objects only) | Create reports using only the objects assigned to them |
+
+A project always needs at least one Admin. Admins can also create custom roles on the **Roles** tab.
+
+## Invite someone
+
+<Steps>
+  <Step title="Open Access">
+    Go to **Settings > Access** and find the invitation form.
+  </Step>
+  <Step title="Enter an email and role">
+    Use the address the person will sign in with. Choose the lowest role that covers their work.
+  </Step>
+  <Step title="Invite">
+    Access starts immediately. If the person has no account yet, they join the project when they first sign in with that email. They don't need separate approval.
+  </Step>
+</Steps>
+
+Let the person know they were invited and send them the [Quickstart](/quickstart).
+
+## Change or remove access
+
+On the **Members** tab, choose another role or select **Revoke**. If a role change would affect which rows the person sees, DataTeller shows the difference before you confirm.
+
+When access is removed, the person's assistants lose access to the project too.
+
+## Limit access to specific data
+
+Use groups when people should see only some objects or rows.
+
+1. On the **Groups** tab, create a group and add members. A group grants nothing by itself.
+2. On the **Assignments** tab, assign a role to the group for the right objects and rows.
+3. On the **Access check** tab, test the result for one of the members.
+
+<Warning>
+  Access adds up. A project-wide assignment can open all rows, even if the person is also in a restricted group.
+</Warning>
+
+Deleting a group also deletes its assignments. Members keep access they have from other sources.
+
+## Check why someone can or can't see something
+
+Open **Access check**, then choose a member, an object and an action. DataTeller shows the result and where the access comes from. Nothing is changed.
+
+Admins can also ask the assistant:
+
+```text wrap
+Why can't dana@example.com open the finance report? Don't change anything.
+```
+
+## Review changes
+
+The **Log** tab in **Access** shows access changes. **Settings > History** shows edits across the project's modules.

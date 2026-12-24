@@ -1,0 +1,61 @@
+---
+title: "Build, refresh and share reports"
+sidebarTitle: "Reports"
+description: "Ask your assistant to build a DataTeller report, set up to three daily refreshes, and share it with your team or through a public link."
+keywords: ["report", "dashboard", "refresh", "schedule", "public link", "share"]
+---
+
+Reports are built by your AI assistant and live in **Catalog > Reports**. After a report is published, its data refreshes without AI.
+
+To create reports, you need the Report Author, Editor or Admin role.
+
+## Build a report
+
+<Steps>
+  <Step title="Describe what you need">
+    Name the project, the numbers, the breakdown and the period:
+
+    ```text wrap
+    In project "retail-analytics", build a weekly revenue report by channel. Use our "Net revenue" metric, add a comparison with the previous week and a filter by country.
+    ```
+  </Step>
+  <Step title="Review the numbers">
+    Ask which tables and metrics it uses. Compare a few values with a source you trust.
+  </Step>
+  <Step title="Publish">
+    Ask the assistant to publish the report and refresh its data. The report then appears in the list.
+  </Step>
+  <Step title="Improve it">
+    Ask for changes in chat, or use **Edit** in the report for adjustments available there. The report keeps the same link.
+  </Step>
+</Steps>
+
+## Refresh data
+
+Publishing and refreshing are separate actions. You can:
+
+- Refresh the report by hand.
+- Set one to three refresh times a day, in the project time zone.
+- Check the refresh history to see what succeeded or failed.
+
+If a refresh runs into a limit on rows, size or time, ask the assistant to aggregate or filter the query. A project admin can raise some limits, up to the platform maximum.
+
+<Note>
+  Refreshing runs the report's queries in your warehouse. For BigQuery, daily limits help control the cost.
+</Note>
+
+## Share with your team
+
+Use **Copy link** in the report. If the report supports it, the link keeps the selected filters and settings.
+
+This link doesn't grant access. The recipient must sign in and have permission to view the report.
+
+## Share publicly
+
+A project admin can create a **Public link** from the report header, if public links are available.
+
+<Warning>
+  Anyone with a public link can open the report without signing in. Check it for confidential data before you share it.
+</Warning>
+
+Public viewers see the published report with fixed parameters. They can't run queries or edit. To stop sharing, select **Close access**. The link stops working immediately, and publishing again creates a new one.

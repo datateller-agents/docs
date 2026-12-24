@@ -1,0 +1,166 @@
+---
+title: "Connect DataTeller to Claude, ChatGPT or Codex"
+sidebarTitle: "Connect an assistant"
+description: "Install the DataTeller plugin or add the MCP server address in Claude, ChatGPT, Codex and other clients, then sign in and verify the connection."
+keywords: ["MCP", "Claude", "ChatGPT", "Codex", "Cursor", "plugin", "OAuth", "connector"]
+---
+
+You connect DataTeller to an assistant once per client. One connection covers all the projects you choose. You sign in through your browser, so there are no API keys to copy.
+
+## Before you begin
+
+You need:
+
+- A DataTeller account with access to at least one project.
+- **Assistant in this project** turned on in **Settings > Project**. The project owner controls this switch.
+- Permission to add plugins or connectors in your client. Work accounts may restrict this.
+
+The shared MCP server address is:
+
+```text
+https://app.datateller.ai/mcp
+```
+
+You can also find these steps in DataTeller under **Settings > Assistant**.
+
+## Plugin or direct connection
+
+| | Plugin | Direct MCP connection |
+| --- | --- | --- |
+| Works in | Claude, Claude Code, Cowork, Codex | Any client that accepts a remote MCP server |
+| Tools and permissions | Same | Same |
+| Ready-made DataTeller skills | Yes | No, but the assistant can read the same guides from the server |
+
+Use the plugin if your client supports it. Don't add both to the same client, or you'll have two separate connections.
+
+## Set up your client
+
+<Tabs>
+  <Tab title="Claude">
+    These steps cover Claude on the web, Claude Desktop chat and Cowork.
+
+    <Steps>
+      <Step title="Add the plugin">
+        Open **Customize > Plugins > Add > Add marketplace** and enter:
+
+        ```text
+        Astakhoff/datateller_plugin
+        ```
+
+        Select **DataTeller** and add it. The plugin is saved to your account, so it's also available in Claude Code when you use the same account.
+      </Step>
+      <Step title="Sign in">
+        Connect through the plugin, sign in to DataTeller and choose projects.
+      </Step>
+      <Step title="Verify">
+        Start a new chat and run the `dt-setup` skill, or ask: `Show my DataTeller projects`.
+      </Step>
+    </Steps>
+
+    To connect without the plugin, add a custom connector in Claude's connector settings and paste the MCP server address.
+  </Tab>
+  <Tab title="Claude Code">
+    If the plugin is already on your Claude account, it syncs to Claude Code. Check `/plugin` > **Installed** before installing it again.
+
+    <Steps>
+      <Step title="Install the plugin">
+        Review the [plugin repository](https://github.com/Astakhoff/datateller_plugin), then enter these commands in Claude Code:
+
+        ```text
+        /plugin marketplace add Astakhoff/datateller_plugin
+        /plugin install datateller@datateller
+        ```
+
+        The install command can install the plugin for your user immediately, without another confirmation.
+      </Step>
+      <Step title="Sign in">
+        Run `/reload-plugins` or start a new session. Then open `/mcp`, select the DataTeller server and choose **Authenticate**. Sign in and choose projects.
+      </Step>
+      <Step title="Verify">
+        Run `/datateller:dt-setup`.
+      </Step>
+    </Steps>
+
+    To connect without the plugin, run this in your terminal:
+
+    ```bash
+    claude mcp add --transport http datateller https://app.datateller.ai/mcp
+    ```
+  </Tab>
+  <Tab title="ChatGPT">
+    <Steps>
+      <Step title="Add a connection">
+        In ChatGPT, open **Plugins > + > Add custom MCP server**.
+      </Step>
+      <Step title="Enter the details">
+        Name it `DataTeller` and enter the address:
+
+        ```text
+        https://app.datateller.ai/mcp
+        ```
+      </Step>
+      <Step title="Sign in and create">
+        Sign in with OAuth and choose projects. Review the warning and select **Create as a plugin**.
+      </Step>
+      <Step title="Install and verify">
+        Install the plugin, select it with `@` in a chat and ask: `Show my DataTeller projects`.
+      </Step>
+    </Steps>
+
+    Custom connections depend on your account and workspace policy. If you don't see the option, ask your workspace administrator.
+  </Tab>
+  <Tab title="Codex">
+    These steps are for the Codex desktop app.
+
+    <Steps>
+      <Step title="Install the plugin">
+        In **Plugins**, add this GitHub source if your version offers it, then open **DataTeller** and install it:
+
+        ```text
+        https://github.com/Astakhoff/datateller_plugin
+        ```
+      </Step>
+      <Step title="Sign in">
+        Connect from the DataTeller card and choose projects.
+      </Step>
+      <Step title="Review hooks">
+        If Codex offers **Review hooks**, read what the two plugin hooks do and decide whether to trust them. Your data access doesn't depend on this choice.
+      </Step>
+      <Step title="Verify">
+        Start a new chat and run **Setup**, or ask for `dt-setup`.
+      </Step>
+    </Steps>
+
+    To connect Codex CLI without the plugin, run:
+
+    ```bash
+    codex mcp add datateller --url https://app.datateller.ai/mcp
+    ```
+  </Tab>
+  <Tab title="Other clients">
+    For Cursor, another IDE or your own agent, open **Settings > Assistant** in DataTeller and expand **For advanced users: connect manually**. You'll find:
+
+    - The shared address for all modules of the projects you choose.
+    - Addresses for a single module in the current project.
+    - An `mcp.json` configuration to copy.
+
+    In Cursor, open **Settings > MCP > Add new MCP server**, or add the configuration to `~/.cursor/mcp.json`. Then sign in when asked.
+
+    Your client must support remote MCP servers over Streamable HTTP and OAuth sign-in.
+  </Tab>
+</Tabs>
+
+## Choose projects when you sign in
+
+The consent page lists projects you can connect. By default, future projects are added automatically. You can clear projects you don't want this assistant to use, and [change the choice later](/assistants/manage).
+
+## What the plugin sends
+
+Plugin hooks send DataTeller technical details about DataTeller tool calls, including their results, to support ratings and catalog suggestions. In Claude Code, they also send the questions and answers of interactive forms, including forms unrelated to DataTeller. They don't send your conversation transcript.
+
+If you don't want hooks, use a direct MCP connection.
+
+## Next steps
+
+- [Ask good questions](/assistants/ask)
+- [Manage projects, modules and tools](/assistants/manage)

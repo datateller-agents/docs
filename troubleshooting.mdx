@@ -1,0 +1,87 @@
+---
+title: "Troubleshoot sign-in, connections and missing data"
+sidebarTitle: "Troubleshooting"
+description: "Fix common DataTeller problems: pending accounts, assistants that can't see a project, missing tools, permission errors and failed syncs."
+keywords: ["error", "help", "not working", "missing project", "SHARED_NO_PROJECTS", "permission denied", "support"]
+---
+
+Find your symptom below. Most problems come from one of three places: the assistant connection, your DataTeller role, or permissions in the source database.
+
+## Sign-in
+
+<AccordionGroup>
+  <Accordion title="My access request is pending">
+    A new account needs approval unless you were invited to a project. After approval, sign in again. If you use email sign-in, request a new link.
+  </Accordion>
+  <Accordion title="The email link doesn't work">
+    Links expire. Request a new one, then select the sign-in button on the page that opens.
+  </Accordion>
+  <Accordion title="I signed in but see no projects">
+    Check that you used the invited email address. Then ask a project admin to add you.
+  </Accordion>
+</AccordionGroup>
+
+## Assistant
+
+<AccordionGroup>
+  <Accordion title="The assistant doesn't see DataTeller">
+    Start a new chat and check that the plugin or connector is turned on. If your client offers **Connect** or **Sign in**, sign in again. On a work account, your administrator may have blocked custom connectors.
+  </Accordion>
+  <Accordion title="A project is missing">
+    1. In **Settings > Assistant**, select **Edit projects** and check that the project is selected.
+    2. Ask the project owner whether **Assistant in this project** is on.
+    3. Ask an admin to check your access.
+    4. Start a new chat.
+  </Accordion>
+  <Accordion title="The assistant says it doesn't have a tool">
+    The tool may be in a hidden group. Ask: "List the DataTeller tool groups and turn on the one you need." If it's still missing, check that the module is connected to the project and wasn't removed from your connection.
+  </Accordion>
+  <Accordion title="The assistant uses the wrong project">
+    Name the project in your request. If two projects share a name, use the project number shown on your connection card.
+  </Accordion>
+</AccordionGroup>
+
+### Error codes
+
+| Code | What to do |
+| --- | --- |
+| `SHARED_NO_PROJECTS` | Select a project in **Settings > Assistant** |
+| `SHARED_PROJECT_NOT_IN_CONNECTION` | Add the project to this connection |
+| `SHARED_PROJECT_REQUIRED` | Name the project in your request |
+| `SHARED_PROJECT_AMBIGUOUS` | Use the project number instead of the name |
+| `SHARED_MODULE_NOT_IN_PROJECT` | Ask an admin to connect the module or check your access |
+| `SHARED_MODULE_EXCLUDED` | Restore the module in **More actions > Set up modules** |
+| `SHARED_EXPECTED_PROJECT_MISMATCH` | Confirm which project the change is for |
+
+## Data and catalog
+
+<AccordionGroup>
+  <Accordion title="The first sync failed or found no tables">
+    Open **Project setup** to see the reason. Check that the database account can read the tables you chose, then review your selection. Your settings are saved.
+  </Accordion>
+  <Accordion title="New tables don't appear">
+    If you selected individual tables, new ones aren't added automatically. Edit your selection or choose the whole dataset, database or schema. Then wait for the next sync or start a run.
+  </Accordion>
+  <Accordion title="A query is refused with a permission error">
+    Read the message. If it comes from BigQuery, ClickHouse or Redshift, an admin of that database must grant access. If it comes from DataTeller, ask a project admin.
+  </Accordion>
+  <Accordion title="Two people get different results">
+    They may have access to different rows. An admin can compare them in **Settings > Access > Access check**. Also check that both used the same metric, period and filters.
+  </Accordion>
+  <Accordion title="AI descriptions stopped">
+    Check **Settings > AI models** for a connection problem or spending limit. Daily limits reset at 00:00 UTC.
+  </Accordion>
+  <Accordion title="A report shows old data">
+    Publishing doesn't refresh data. Refresh the report, then check its refresh history and schedule.
+  </Accordion>
+</AccordionGroup>
+
+## Get help
+
+Ask your assistant to search DataTeller Help first:
+
+```text wrap
+Search DataTeller Help for this error and suggest what to check.
+```
+
+If you still need help, use the contact address in the [Privacy Policy](https://datateller.ai/privacy). Include the project name, the time of the problem and the exact error text. Never send passwords or keys.

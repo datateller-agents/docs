@@ -1,0 +1,79 @@
+---
+title: "Configure a project: modules, AI, language and deletion"
+sidebarTitle: "Project settings"
+description: "Change a DataTeller project's language, time zone, modules and AI provider, review AI usage and history, or delete and restore the project."
+keywords: ["settings", "modules", "AI key", "OpenAI", "Claude API", "usage", "delete project", "restore"]
+---
+
+Select the right project before you open **Settings**. You see only the pages your role allows, so a missing page usually means you need more access.
+
+## Find a setting
+
+| Page | What you can do |
+| --- | --- |
+| Project | Change the language and time zone, control assistant access, delete the project |
+| AI models | Choose the AI provider, key and models |
+| Access | Manage members, groups, roles and data access |
+| Agent skills | View and customize instructions the assistant follows |
+| Assistant | Connect and manage your assistants |
+| Module pages | Change connections, checks and schedules |
+| Add module | Add or disconnect modules |
+| Usage | Review AI usage and cost |
+| History | See who changed what |
+
+## Language and time zone
+
+The project language applies to AI descriptions, search answers and other generated content. The interface stays in English.
+
+The time zone applies to daily updates, check schedules and report refreshes.
+
+## AI provider
+
+DataTeller uses AI to draft descriptions and questions. **Settings > AI models** shows the current provider and who pays for it. During the beta, your project may include an AI provider.
+
+To use your own OpenAI or Claude API key:
+
+1. Open **Settings > AI models**.
+2. Select **Change provider** and choose a provider.
+3. Enter the key. DataTeller checks it before switching and never shows it again.
+
+You can choose models for different tasks on the same page.
+
+This provider is separate from the assistant you chat with. Your Claude, ChatGPT or Codex subscription isn't used for these tasks.
+
+## AI limits and usage
+
+Daily spending limits can apply to a person, a project or the whole platform. When a limit is reached, AI tasks stop and the message shows which limit applied. Daily totals reset at 00:00 UTC.
+
+**Settings > Usage** shows AI usage by period, module and user. It doesn't include what your warehouse charges for queries.
+
+## Add or disconnect a module
+
+Open **Settings > Add module**. Select **Connect** to add a module, then set up its connection.
+
+When you disconnect a module:
+
+- Data collection and checks stop.
+- Its section leaves the menu and its tools stop answering.
+- Open incidents close.
+- Settings and history are kept, and return if you connect it again.
+
+The Catalog can't be disconnected.
+
+## Agent skills
+
+Agent skills are the instructions your assistant follows for tasks such as building reports or metrics. Project admins can adjust supported skills for the project, review earlier versions and return to the standard one.
+
+## Delete a project
+
+Only project admins can delete a project.
+
+1. Open **Settings > Project** and go to **Danger zone**.
+2. Select **Delete project** and review what will be deleted.
+3. Enter the project name exactly and confirm.
+
+This deletes descriptions, checks, reports and member access. Connected assistants lose access immediately. Data in your warehouse isn't touched. DataTeller keeps usage and cost history and the audit log.
+
+### Restore a project
+
+Open **Deleted projects** in your user menu before the date shown when you deleted it. After that date, the project is deleted permanently. Reconnect assistants after restoring.
