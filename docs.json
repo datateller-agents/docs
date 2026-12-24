@@ -12,27 +12,29 @@
   "navigation": {
     "pages": [
       {
-        "group": "Getting Started",
+        "group": "Get started",
         "pages": [
           "index",
           "quickstart"
         ]
+      },
+      {
+        "group": "Connect your data",
+        "pages": []
+      },
+      {
+        "group": "AI assistants",
+        "pages": []
+      },
+      {
+        "group": "Guides",
+        "pages": []
+      },
+      {
+        "group": "Project management",
+        "pages": []
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
